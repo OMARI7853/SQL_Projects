@@ -1,0 +1,274 @@
+mysql> Create database employee_participation_information_system;
+Query OK, 1 row affected (0.05 sec)
+
+mysql> use employee_participation_information_system;
+Database changed
+mysql> Show databases;
++-------------------------------------------+
+| Database                                  |
++-------------------------------------------+
+| employee_participation_information_system |
+| hospital_system                           |
+| hospital_sytem                            |
+| information_schema                        |
+| library                                   |
+| mysql                                     |
+| performance_schema                        |
+| pink_ds                                   |
+| retail                                    |
+| sys                                       |
++-------------------------------------------+
+10 rows in set (0.00 sec)
+
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT foreign key);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign key)' at line 1
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT foreign_key);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign_key)' at line 1
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT "foreign_key");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '"foreign_key")' at line 1
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT foreign key(Department_Num_S) REFERENCES department(Department_Num));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign key(Department_Num_S) REFERENCES department(Department_Num))' at line 1
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT, foreign key(Department_Num_S) REFERENCES department(Department_Num));
+ERROR 1824 (HY000): Failed to open the referenced table 'department'
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT, foreign key(Department_Num_S) REFERENCES department(Department_Num));
+ERROR 1824 (HY000): Failed to open the referenced table 'department'
+mysql> Create Table department(Num_S INT primary key,Label VARCHAR(20),Manager_Name VARCHAR(20));
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT, foreign key(Department_Num_S) REFERENCES department(Department_Num));
+ERROR 3734 (HY000): Failed to add the foreign key constraint. Missing column 'Department_Num' for constraint 'employee_ibfk_1' in the referenced table 'department'
+mysql> Create Table department(Department_Num_S INT primary key,Label VARCHAR(20),Manager_Name VARCHAR(20));
+ERROR 1050 (42S01): Table 'department' already exists
+mysql> select * from department;
+Empty set (0.00 sec)
+
+mysql> show department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'department' at line 1
+mysql> describe department;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| Num_S        | int         | NO   | PRI | NULL    |       |
+| Label        | varchar(20) | YES  |     | NULL    |       |
+| Manager_Name | varchar(20) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> remove table department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'remove table department' at line 1
+mysql> drop department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'department' at line 1
+mysql> Drop table department;
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> Create Table department(Department_Num_S INT primary key Not Null,Label VARCHAR(20) Not Null,Manager_Name VARCHAR(20) Not Null);
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> describe department;
++------------------+-------------+------+-----+---------+-------+
+| Field            | Type        | Null | Key | Default | Extra |
++------------------+-------------+------+-----+---------+-------+
+| Department_Num_S | int         | NO   | PRI | NULL    |       |
+| Label            | varchar(20) | NO   |     | NULL    |       |
+| Manager_Name     | varchar(20) | NO   |     | NULL    |       |
++------------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT, foreign key(Department_Num_S) REFERENCES department(Department_Num));
+ERROR 3734 (HY000): Failed to add the foreign key constraint. Missing column 'Department_Num' for constraint 'employee_ibfk_1' in the referenced table 'department'
+mysql> ^C
+mysql> Create table employee (Num_E INT primary key,Name VARCHAR(20),Position VARCHAR(20),Salary Decimal (10,2),Department_Num_S INT, foreign key(Department_Num_S) REFERENCES department(Department_Num_S));
+Query OK, 0 rows affected (0.17 sec)
+
+mysql> describe employee;
++------------------+---------------+------+-----+---------+-------+
+| Field            | Type          | Null | Key | Default | Extra |
++------------------+---------------+------+-----+---------+-------+
+| Num_E            | int           | NO   | PRI | NULL    |       |
+| Name             | varchar(20)   | YES  |     | NULL    |       |
+| Position         | varchar(20)   | YES  |     | NULL    |       |
+| Salary           | decimal(10,2) | YES  |     | NULL    |       |
+| Department_Num_S | int           | YES  | MUL | NULL    |       |
++------------------+---------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> Drop table employee;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> Create table employee (Num_E INT primary key Not Null,Name VARCHAR(20) Not Null,Position VARCHAR(20) Not Null,Salary Decimal (10,2) Not Null,Department_Num_S INT,foreign key(Department_Num_S) REFERENCES department(Department_Num_S) Not Null);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'Not Null)' at line 1
+mysql> Create table employee (Num_E INT primary key Not Null,Name VARCHAR(20) Not Null,Position VARCHAR(20) Not Null,Salary Decimal (10,2) Not Null,Department_Num_S INT Not Null,foreign key(Department_Num_S) REFERENCES department(Department_Num_S));
+Query OK, 0 rows affected (0.13 sec)
+
+mysql> Describe employee;
++------------------+---------------+------+-----+---------+-------+
+| Field            | Type          | Null | Key | Default | Extra |
++------------------+---------------+------+-----+---------+-------+
+| Num_E            | int           | NO   | PRI | NULL    |       |
+| Name             | varchar(20)   | NO   |     | NULL    |       |
+| Position         | varchar(20)   | NO   |     | NULL    |       |
+| Salary           | decimal(10,2) | NO   |     | NULL    |       |
+| Department_Num_S | int           | NO   | MUL | NULL    |       |
++------------------+---------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> Create Table Project (Num_P INT primary Key NOT Null,Title VARCHAR(20) Not Null,Start_Date DATE Not Null,End_Date DATE Not Null,Department_Num_S INT Not Null,foreign key(Department_Num_S) REFERENCES department(Department_Num_S));
+Query OK, 0 rows affected (0.17 sec)
+
+mysql> Describe project;
++------------------+-------------+------+-----+---------+-------+
+| Field            | Type        | Null | Key | Default | Extra |
++------------------+-------------+------+-----+---------+-------+
+| Num_P            | int         | NO   | PRI | NULL    |       |
+| Title            | varchar(20) | NO   |     | NULL    |       |
+| Start_Date       | date        | NO   |     | NULL    |       |
+| End_Date         | date        | NO   |     | NULL    |       |
+| Department_Num_S | int         | NO   | MUL | NULL    |       |
++------------------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> Create Table Employee_Project (Employee_Num_E INT Not Null,Project_Num_E INT Not Null,Role VARCHAR(20) Not Null,Foreign key(Employee_Num_E) References employee(Num_E),foreign key(Project_Num_P) References Project(Num_P);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> Create Table Employee_Project (Employee_Num_E INT Not Null,Project_Num_E INT Not Null,Role VARCHAR(20) Not Null,Foreign key(Employee_Num_E) References employee(Num_E),foreign key(Project_Num_P) References Project(Num_P));
+ERROR 1072 (42000): Key column 'Project_Num_P' doesn't exist in table
+mysql> Create Table Employee_Project (Employee_Num_E INT Not Null,Project_Num_P INT Not Null,Role VARCHAR(20) Not Null,Foreign key(Employee_Num_E) References employee(Num_E),foreign key(Project_Num_P) References Project(Num_P));
+Query OK, 0 rows affected (0.20 sec)
+
+mysql> Describe employee_project;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| Employee_Num_E | int         | NO   | MUL | NULL    |       |
+| Project_Num_P  | int         | NO   | MUL | NULL    |       |
+| Role           | varchar(20) | NO   |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> Show tables;
++-----------------------------------------------------+
+| Tables_in_employee_participation_information_system |
++-----------------------------------------------------+
+| department                                          |
+| employee                                            |
+| employee_project                                    |
+| project                                             |
++-----------------------------------------------------+
+4 rows in set (0.00 sec)
+
+mysql>  Insert into department(Department_Num_S,Label,Manager_Name) Values (1,"IT","Alice Johnson"),(2,"HR","Bob Smith"),(3,"Marketing","Clara Bennett");
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> Select * from department;
++------------------+-----------+---------------+
+| Department_Num_S | Label     | Manager_Name  |
++------------------+-----------+---------------+
+|                1 | IT        | Alice Johnson |
+|                2 | HR        | Bob Smith     |
+|                3 | Marketing | Clara Bennett |
++------------------+-----------+---------------+
+3 rows in set (0.00 sec)
+
+mysql> insert into employee(Num_E,Name,Position,Salary,Department_Num_S) Values (101,"John Doe","Developer",60000,1),(102,"Jane Smith","Analyst",55000,2),(103,"Mike Brown","Designer",50000,3),(104,"Sarah Johnson","Data Scientist",70000,1),(105,"Emma Wilson","HR Specialist",52000,2);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> Select * from employee;
++-------+---------------+----------------+----------+------------------+
+| Num_E | Name          | Position       | Salary   | Department_Num_S |
++-------+---------------+----------------+----------+------------------+
+|   101 | John Doe      | Developer      | 60000.00 |                1 |
+|   102 | Jane Smith    | Analyst        | 55000.00 |                2 |
+|   103 | Mike Brown    | Designer       | 50000.00 |                3 |
+|   104 | Sarah Johnson | Data Scientist | 70000.00 |                1 |
+|   105 | Emma Wilson   | HR Specialist  | 52000.00 |                2 |
++-------+---------------+----------------+----------+------------------+
+5 rows in set (0.00 sec)
+
+mysql> insert into Project (Num_P,Title,Start_date,End_date,Department_Num_S) Values (201,"Website Redesign","2024-01-15","2024-06-30",1),(202,"Employee Onboarding","2024-03-01","2024-09-01",2),(203,"Market Research","2024-02-01","2024-07-31",3),(204,"IT Infrastructure Setup","2024-04-01","2024-12-31",1);
+ERROR 1406 (22001): Data too long for column 'Title' at row 4
+mysql> Alter table Project modify title VARCHAR(50);
+Query OK, 0 rows affected (0.17 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> insert into Project (Num_P,Title,Start_date,End_date,Department_Num_S) Values (201,"Website Redesign","2024-01-15","2024-06-30",1),(202,"Employee Onboarding","2024-03-01","2024-09-01",2),(203,"Market Research","2024-02-01","2024-07-31",3),(204,"IT Infrastructure Setup","2024-04-01","2024-12-31",1);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from project;
++-------+-------------------------+------------+------------+------------------+
+| Num_P | title                   | Start_Date | End_Date   | Department_Num_S |
++-------+-------------------------+------------+------------+------------------+
+|   201 | Website Redesign        | 2024-01-15 | 2024-06-30 |                1 |
+|   202 | Employee Onboarding     | 2024-03-01 | 2024-09-01 |                2 |
+|   203 | Market Research         | 2024-02-01 | 2024-07-31 |                3 |
+|   204 | IT Infrastructure Setup | 2024-04-01 | 2024-12-31 |                1 |
++-------+-------------------------+------------+------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> Insert into Employee_Project (employee_Num_E,project_Num_P,Role) Values (101,201,"Frontend Developer"),(104,201,"Backend Developer"),(102,202,"Trainer"),(105,202,"Coordinator"),(103,203,"Research Lead"),(101,204,"Network Specialist");
+Query OK, 6 rows affected (0.02 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> Select * from Employee_project;
++----------------+---------------+--------------------+
+| Employee_Num_E | Project_Num_P | Role               |
++----------------+---------------+--------------------+
+|            101 |           201 | Frontend Developer |
+|            104 |           201 | Backend Developer  |
+|            102 |           202 | Trainer            |
+|            105 |           202 | Coordinator        |
+|            103 |           203 | Research Lead      |
+|            101 |           204 | Network Specialist |
++----------------+---------------+--------------------+
+6 rows in set (0.00 sec)
+
+mysql> Update employee_project set role = "Full stack Developer" where employee_Num_E = 101;
+Query OK, 2 rows affected (0.02 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> Select * from Employee_project;
++----------------+---------------+----------------------+
+| Employee_Num_E | Project_Num_P | Role                 |
++----------------+---------------+----------------------+
+|            101 |           201 | Full stack Developer |
+|            104 |           201 | Backend Developer    |
+|            102 |           202 | Trainer              |
+|            105 |           202 | Coordinator          |
+|            103 |           203 | Research Lead        |
+|            101 |           204 | Full stack Developer |
++----------------+---------------+----------------------+
+6 rows in set (0.00 sec)
+
+mysql> Delete from employee where Num_E = 103;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`employee_participation_information_system`.`employee_project`, CONSTRAINT `employee_project_ibfk_1` FOREIGN KEY (`Employee_Num_E`) REFERENCES `employee` (`Num_E`))
+mysql> Delete from employee_project where employee_Num_E = 103;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * from Employee_project;
++----------------+---------------+----------------------+
+| Employee_Num_E | Project_Num_P | Role                 |
++----------------+---------------+----------------------+
+|            101 |           201 | Full stack Developer |
+|            104 |           201 | Backend Developer    |
+|            102 |           202 | Trainer              |
+|            105 |           202 | Coordinator          |
+|            101 |           204 | Full stack Developer |
++----------------+---------------+----------------------+
+5 rows in set (0.00 sec)
+
+mysql> Delete from employee where Num_E = 103;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * from Employee;
++-------+---------------+----------------+----------+------------------+
+| Num_E | Name          | Position       | Salary   | Department_Num_S |
++-------+---------------+----------------+----------+------------------+
+|   101 | John Doe      | Developer      | 60000.00 |                1 |
+|   102 | Jane Smith    | Analyst        | 55000.00 |                2 |
+|   104 | Sarah Johnson | Data Scientist | 70000.00 |                1 |
+|   105 | Emma Wilson   | HR Specialist  | 52000.00 |                2 |
++-------+---------------+----------------+----------+------------------+
+4 rows in set (0.00 sec)
+
+mysql>

@@ -1,0 +1,290 @@
+mysql> Create Database Hospital_System;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE Hospital_System;
+Database changed
+mysql> Show Tables;
+Empty set (0.01 sec)
+
+mysql> Create Table Patient (Name VARCHAR(20),ID Int(10), Email VARCHAR(20), Age Int(10), Gender VARCHAR(10), Phone_Number VARCHAR(20));
+Query OK, 0 rows affected, 2 warnings (0.09 sec)
+
+mysql> Show Tables;
++---------------------------+
+| Tables_in_hospital_system |
++---------------------------+
+| patient                   |
++---------------------------+
+1 row in set (0.00 sec)
+
+mysql> Describe Patient;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| Name         | varchar(20) | YES  |     | NULL    |       |
+| ID           | int         | YES  |     | NULL    |       |
+| Email        | varchar(20) | YES  |     | NULL    |       |
+| Age          | int         | YES  |     | NULL    |       |
+| Gender       | varchar(10) | YES  |     | NULL    |       |
+| Phone_Number | varchar(20) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Create Table Doctor ( Name VARCHAR(20), ID Int(10), Email VARCHAR(20),Department VARCHAR(20), Specialization VARCHAR(20), Salary Decimal(10,2));
+Query OK, 0 rows affected, 1 warning (0.08 sec)
+
+mysql> Show Tables
+    -> ;
++---------------------------+
+| Tables_in_hospital_system |
++---------------------------+
+| doctor                    |
+| patient                   |
++---------------------------+
+2 rows in set (0.00 sec)
+
+mysql> Describe Doctor;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| Name           | varchar(20)   | YES  |     | NULL    |       |
+| ID             | int           | YES  |     | NULL    |       |
+| Email          | varchar(20)   | YES  |     | NULL    |       |
+| Department     | varchar(20)   | YES  |     | NULL    |       |
+| Specialization | varchar(20)   | YES  |     | NULL    |       |
+| Salary         | decimal(10,2) | YES  |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Create Table Nurses ( Name VARCHAR(20), ID Int(10), Email VARCHAR(20),Department VARCHAR(20), Shift VARCHAR(20), Salary Decimal(10,2));
+Query OK, 0 rows affected, 1 warning (0.08 sec)
+
+mysql> Show Tables;
++---------------------------+
+| Tables_in_hospital_system |
++---------------------------+
+| doctor                    |
+| nurses                    |
+| patient                   |
++---------------------------+
+3 rows in set (0.00 sec)
+
+mysql> Describe Nurses;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| Name       | varchar(20)   | YES  |     | NULL    |       |
+| ID         | int           | YES  |     | NULL    |       |
+| Email      | varchar(20)   | YES  |     | NULL    |       |
+| Department | varchar(20)   | YES  |     | NULL    |       |
+| Shift      | varchar(20)   | YES  |     | NULL    |       |
+| Salary     | decimal(10,2) | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Rename Table Patient to Patients;
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> Rename Table Doctor to Doctors;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> Show Tables;
++---------------------------+
+| Tables_in_hospital_system |
++---------------------------+
+| doctors                   |
+| nurses                    |
+| patients                  |
++---------------------------+
+3 rows in set (0.00 sec)
+
+mysql> Alter Table Patients Add (Adress VARCHAR (20));
+Query OK, 0 rows affected (0.17 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> Describe Patients;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| Name         | varchar(20) | YES  |     | NULL    |       |
+| ID           | int         | YES  |     | NULL    |       |
+| Email        | varchar(20) | YES  |     | NULL    |       |
+| Age          | int         | YES  |     | NULL    |       |
+| Gender       | varchar(10) | YES  |     | NULL    |       |
+| Phone_Number | varchar(20) | YES  |     | NULL    |       |
+| Adress       | varchar(20) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> Alter Table Patient Drop Column Adress;
+ERROR 1146 (42S02): Table 'hospital_system.patient' doesn't exist
+mysql> Alter Table Patients Drop Column Adress;
+Query OK, 0 rows affected (0.14 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> Describe Patients;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| Name         | varchar(20) | YES  |     | NULL    |       |
+| ID           | int         | YES  |     | NULL    |       |
+| Email        | varchar(20) | YES  |     | NULL    |       |
+| Age          | int         | YES  |     | NULL    |       |
+| Gender       | varchar(10) | YES  |     | NULL    |       |
+| Phone_Number | varchar(20) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Alter Table Doctors Add (Gender VARCHAR(10));
+Query OK, 0 rows affected (0.16 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> Describe Doctors;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| Name           | varchar(20)   | YES  |     | NULL    |       |
+| ID             | int           | YES  |     | NULL    |       |
+| Email          | varchar(20)   | YES  |     | NULL    |       |
+| Department     | varchar(20)   | YES  |     | NULL    |       |
+| Specialization | varchar(20)   | YES  |     | NULL    |       |
+| Salary         | decimal(10,2) | YES  |     | NULL    |       |
+| Gender         | varchar(10)   | YES  |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> Alter Table Doctors Drop Column Gender;
+Query OK, 0 rows affected (0.14 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> Describe Doctors;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| Name           | varchar(20)   | YES  |     | NULL    |       |
+| ID             | int           | YES  |     | NULL    |       |
+| Email          | varchar(20)   | YES  |     | NULL    |       |
+| Department     | varchar(20)   | YES  |     | NULL    |       |
+| Specialization | varchar(20)   | YES  |     | NULL    |       |
+| Salary         | decimal(10,2) | YES  |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Insert into Patient ( (Name,ID, Email, Age, Gender, Phone_Number) Value ("Abdi","120","abdi@gmail.com","25","Male","0729970078"),("Sam","140","Sam@gmail.com","27","Male","0724414756"),("Feyrus","130","fey@gmail.com","30","Female","0726414754");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'Name,ID, Email, Age, Gender, Phone_Number) Value ("Abdi","120","abdi@gmail.com",' at line 1
+mysql> Insert into Patients (Name,ID, Email, Age, Gender, Phone_Number) Value ("Abdi","120","abdi@gmail.com","25","Male","0729970078"),("Sam","140","Sam@gmail.com","27","Male","0724414756"),("Feyrus","130","fey@gmail.com","30","Female","0726414754");
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> Describe Patients;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| Name         | varchar(20) | YES  |     | NULL    |       |
+| ID           | int         | YES  |     | NULL    |       |
+| Email        | varchar(20) | YES  |     | NULL    |       |
+| Age          | int         | YES  |     | NULL    |       |
+| Gender       | varchar(10) | YES  |     | NULL    |       |
+| Phone_Number | varchar(20) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select * From Patients;
++--------+------+----------------+------+--------+--------------+
+| Name   | ID   | Email          | Age  | Gender | Phone_Number |
++--------+------+----------------+------+--------+--------------+
+| Abdi   |  120 | abdi@gmail.com |   25 | Male   | 0729970078   |
+| Sam    |  140 | Sam@gmail.com  |   27 | Male   | 0724414756   |
+| Feyrus |  130 | fey@gmail.com  |   30 | Female | 0726414754   |
++--------+------+----------------+------+--------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> Insert into Doctors ( Name, ID, Email,Department, Specialization, Salary) Value ("Hassan","122","Hassan@gmail.com","Dental","Dentist",100000,),("Medi","148","Medi@gmail.com","Radiology","Radiologist",150000,),("Ali","170","Ali@gmail.com","Dermatology","Dermatologist",120000,);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '),("Medi","148","Medi@gmail.com","Radiology","Radiologist",150000,),("Ali","170"' at line 1
+mysql> Insert into Doctors ( Name, ID, Email,Department, Specialization, Salary) Value ("Hassan","122","Hassan@gmail.com","Dental","Dentist",100000.0,),("Medi","148","Medi@gmail.com","Radiology","Radiologist",150000.0,),("Ali","170","Ali@gmail.com","Dermatology","Dermatologist",120000.0,);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '),("Medi","148","Medi@gmail.com","Radiology","Radiologist",150000.0,),("Ali","17' at line 1
+mysql> Insert into Doctors ( Name, ID, Email,Department, Specialization, Salary) Value ("Hassan","122","Hassan@gmail.com","Dental","Dentist",100000.0),("Medi","148","Medi@gmail.com","Radiology","Radiologist",150000.0),("Ali","170","Ali@gmail.com","Dermatology","Dermatologist",120000.0);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> Select * From Doctors;
++--------+------+------------------+-------------+----------------+-----------+
+| Name   | ID   | Email            | Department  | Specialization | Salary    |
++--------+------+------------------+-------------+----------------+-----------+
+| Hassan |  122 | Hassan@gmail.com | Dental      | Dentist        | 100000.00 |
+| Medi   |  148 | Medi@gmail.com   | Radiology   | Radiologist    | 150000.00 |
+| Ali    |  170 | Ali@gmail.com    | Dermatology | Dermatologist  | 120000.00 |
++--------+------+------------------+-------------+----------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> Insert Into Nurses  ( Name, ID, Email,Department, Shift, Salary) Value ("Salim","190","salim@gmail,com","Pediatric","Night",100000),("Joyce","112","joyce@gmail,com","Maternity","Night",115000),("Nuria","200","nuria@gmail,com","Emergency","Day",135000);
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> Select * From Nurses;
++-------+------+-----------------+------------+-------+-----------+
+| Name  | ID   | Email           | Department | Shift | Salary    |
++-------+------+-----------------+------------+-------+-----------+
+| Salim |  190 | salim@gmail,com | Pediatric  | Night | 100000.00 |
+| Joyce |  112 | joyce@gmail,com | Maternity  | Night | 115000.00 |
+| Nuria |  200 | nuria@gmail,com | Emergency  | Day   | 135000.00 |
++-------+------+-----------------+------------+-------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> Update Doctors Set Salary=200000 where Name=Medi;
+ERROR 1054 (42S22): Unknown column 'Medi' in 'where clause'
+mysql> Update Doctors Set Salary=200000 where Name="Medi";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> Select * From doctors;
++--------+------+------------------+-------------+----------------+-----------+
+| Name   | ID   | Email            | Department  | Specialization | Salary    |
++--------+------+------------------+-------------+----------------+-----------+
+| Hassan |  122 | Hassan@gmail.com | Dental      | Dentist        | 100000.00 |
+| Medi   |  148 | Medi@gmail.com   | Radiology   | Radiologist    | 200000.00 |
+| Ali    |  170 | Ali@gmail.com    | Dermatology | Dermatologist  | 120000.00 |
++--------+------+------------------+-------------+----------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> Update Nurses set Department= "Maternity" where Name="Nuria";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> Select * from Nurses;
++-------+------+-----------------+------------+-------+-----------+
+| Name  | ID   | Email           | Department | Shift | Salary    |
++-------+------+-----------------+------------+-------+-----------+
+| Salim |  190 | salim@gmail,com | Pediatric  | Night | 100000.00 |
+| Joyce |  112 | joyce@gmail,com | Maternity  | Night | 115000.00 |
+| Nuria |  200 | nuria@gmail,com | Maternity  | Day   | 135000.00 |
++-------+------+-----------------+------------+-------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> Delete From Patient Where Age >="30";
+ERROR 1146 (42S02): Table 'hospital_system.patient' doesn't exist
+mysql> Delete From Patients Where Age >="30";
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * from Patients;
++------+------+----------------+------+--------+--------------+
+| Name | ID   | Email          | Age  | Gender | Phone_Number |
++------+------+----------------+------+--------+--------------+
+| Abdi |  120 | abdi@gmail.com |   25 | Male   | 0729970078   |
+| Sam  |  140 | Sam@gmail.com  |   27 | Male   | 0724414756   |
++------+------+----------------+------+--------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> Delete from doctors where salary<=100000;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Select * from doctors;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql>

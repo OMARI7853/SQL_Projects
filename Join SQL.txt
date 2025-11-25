@@ -1,0 +1,314 @@
+Enter password: ***********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 21
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE TABLE Customers (
+    ->     customer_id INT PRIMARY KEY,
+    ->     full_name   VARCHAR(100),
+    ->     city        VARCHAR(50)
+    -> );
+ERROR 1046 (3D000): No database selected
+mysql> Use Retail;
+Database changed
+mysql> CREATE TABLE Customers (
+    ->     customer_id INT PRIMARY KEY,
+    ->     full_name   VARCHAR(100),
+    ->     city        VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> INSERT INTO Customers (customer_id, full_name, city) VALUES
+    -> (1, 'Alice Mwangi',   'Nairobi'),
+    -> (2, 'Brian Otieno',   'Kisumu'),
+    -> (3, 'Carol Wanjiru',  'Mombasa'),
+    -> (4, 'David Kiptoo',   'Nakuru'),
+    -> (5, 'Esther Naliaka', 'Eldoret'),
+    -> (6, 'Faisal Ahmed',   'Nairobi');
+Query OK, 6 rows affected (0.02 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> Select * From Customers;
++-------------+----------------+---------+
+| customer_id | full_name      | city    |
++-------------+----------------+---------+
+|           1 | Alice Mwangi   | Nairobi |
+|           2 | Brian Otieno   | Kisumu  |
+|           3 | Carol Wanjiru  | Mombasa |
+|           4 | David Kiptoo   | Nakuru  |
+|           5 | Esther Naliaka | Eldoret |
+|           6 | Faisal Ahmed   | Nairobi |
++-------------+----------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Orders (
+    ->     order_id     INT PRIMARY KEY,
+    ->     customer_id  INT NULL,
+    ->     order_date   DATE,
+    ->     total_amount DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> INSERT INTO Orders (order_id, customer_id, order_date, total_amount) VALUES
+    -> (101, 1, '2025-01-10', 2500.00),
+    -> (102, 1, '2025-01-12', 1800.00),
+    -> (103, 2, '2025-01-15', 3200.00),
+    -> (104, 4, '2025-02-01',  600.00),
+    -> (105, 7, '2025-02-03', 4200.00),
+    -> (106, NULL, '2025-02-05', 1500.00);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> select * From orders;
++----------+-------------+------------+--------------+
+| order_id | customer_id | order_date | total_amount |
++----------+-------------+------------+--------------+
+|      101 |           1 | 2025-01-10 |      2500.00 |
+|      102 |           1 | 2025-01-12 |      1800.00 |
+|      103 |           2 | 2025-01-15 |      3200.00 |
+|      104 |           4 | 2025-02-01 |       600.00 |
+|      105 |           7 | 2025-02-03 |      4200.00 |
+|      106 |        NULL | 2025-02-05 |      1500.00 |
++----------+-------------+------------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> Select * from customers inner joint Orders on customers.Customer_id = Orders.customer_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'joint Orders on customers.Customer_id = Orders.customer_id' at line 1
+mysql> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c inner join Orders o on c.Customer_id = Oo.customer_id;
+ERROR 1054 (42S22): Unknown column 'Oo.customer_id' in 'on clause'
+mysql> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c inner join Orders o on c.Customer_id = o.customer_id;
++-------------+--------------+----------+------------+--------------+
+| customer_id | full_name    | order_id | order_date | total_amount |
++-------------+--------------+----------+------------+--------------+
+|           1 | Alice Mwangi |      101 | 2025-01-10 |      2500.00 |
+|           1 | Alice Mwangi |      102 | 2025-01-12 |      1800.00 |
+|           2 | Brian Otieno |      103 | 2025-01-15 |      3200.00 |
+|           4 | David Kiptoo |      104 | 2025-02-01 |       600.00 |
++-------------+--------------+----------+------------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c left outer join Orders o on c.Customer_id = o.customer_id;]
++-------------+----------------+----------+------------+--------------+
+| customer_id | full_name      | order_id | order_date | total_amount |
++-------------+----------------+----------+------------+--------------+
+|           1 | Alice Mwangi   |      102 | 2025-01-12 |      1800.00 |
+|           1 | Alice Mwangi   |      101 | 2025-01-10 |      2500.00 |
+|           2 | Brian Otieno   |      103 | 2025-01-15 |      3200.00 |
+|           3 | Carol Wanjiru  |     NULL | NULL       |         NULL |
+|           4 | David Kiptoo   |      104 | 2025-02-01 |       600.00 |
+|           5 | Esther Naliaka |     NULL | NULL       |         NULL |
+|           6 | Faisal Ahmed   |     NULL | NULL       |         NULL |
++-------------+----------------+----------+------------+--------------+
+7 rows in set (0.00 sec)
+
+    -> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c left outer join Orders o on c.Customer_id = o.customer_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ']
+Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from c' at line 1
+mysql> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c left  join Orders o on c.Customer_id = o.customer_id;
++-------------+----------------+----------+------------+--------------+
+| customer_id | full_name      | order_id | order_date | total_amount |
++-------------+----------------+----------+------------+--------------+
+|           1 | Alice Mwangi   |      102 | 2025-01-12 |      1800.00 |
+|           1 | Alice Mwangi   |      101 | 2025-01-10 |      2500.00 |
+|           2 | Brian Otieno   |      103 | 2025-01-15 |      3200.00 |
+|           3 | Carol Wanjiru  |     NULL | NULL       |         NULL |
+|           4 | David Kiptoo   |      104 | 2025-02-01 |       600.00 |
+|           5 | Esther Naliaka |     NULL | NULL       |         NULL |
+|           6 | Faisal Ahmed   |     NULL | NULL       |         NULL |
++-------------+----------------+----------+------------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c right  join Orders o on c.Customer_id = o.customer_id;
++-------------+--------------+----------+------------+--------------+
+| customer_id | full_name    | order_id | order_date | total_amount |
++-------------+--------------+----------+------------+--------------+
+|           1 | Alice Mwangi |      101 | 2025-01-10 |      2500.00 |
+|           1 | Alice Mwangi |      102 | 2025-01-12 |      1800.00 |
+|           2 | Brian Otieno |      103 | 2025-01-15 |      3200.00 |
+|           4 | David Kiptoo |      104 | 2025-02-01 |       600.00 |
+|        NULL | NULL         |      105 | 2025-02-03 |      4200.00 |
+|        NULL | NULL         |      106 | 2025-02-05 |      1500.00 |
++-------------+--------------+----------+------------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c left  join Orders o on c.Customer_id = o.customer_id UNION c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c right  join Orders o on c.Customer_id = o.customer_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers ' at line 1
+mysql> Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c left  join Orders o on c.Customer_id = o.customer_id UNION Select c.customer_id,c.full_name,o.order_id,o.order_date,o.total_amount from customers c right  join Orders o on c.Customer_id = o.customer_id;
++-------------+----------------+----------+------------+--------------+
+| customer_id | full_name      | order_id | order_date | total_amount |
++-------------+----------------+----------+------------+--------------+
+|           1 | Alice Mwangi   |      102 | 2025-01-12 |      1800.00 |
+|           1 | Alice Mwangi   |      101 | 2025-01-10 |      2500.00 |
+|           2 | Brian Otieno   |      103 | 2025-01-15 |      3200.00 |
+|           3 | Carol Wanjiru  |     NULL | NULL       |         NULL |
+|           4 | David Kiptoo   |      104 | 2025-02-01 |       600.00 |
+|           5 | Esther Naliaka |     NULL | NULL       |         NULL |
+|           6 | Faisal Ahmed   |     NULL | NULL       |         NULL |
+|        NULL | NULL           |      105 | 2025-02-03 |      4200.00 |
+|        NULL | NULL           |      106 | 2025-02-05 |      1500.00 |
++-------------+----------------+----------+------------+--------------+
+9 rows in set (0.00 sec)
+
+mysql> Select c.customer_id,c.full_name,from customers c left  join Orders o on c.Customer_id = o.customer_id where order is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from customers c left  join Orders o on c.Customer_id = o.customer_id where orde' at line 1
+mysql> Select c.customer_id,c.full_name,from customers  left  join Orders o on c.Customer_id = o.customer_id where order is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from customers  left  join Orders o on c.Customer_id = o.customer_id where order' at line 1
+ ysql> Select c.customer_id,c.full_name,from customers c left  join Orders o on c.Customer_id = o.customer_id where order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from customers c left  join Orders o on c.Customer_id = o.customer_id where orde' at line 1
+mysql> Select c.customer_id,c.full_name,from customers c left  join on c.Customer_id = o.customer_id where order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from customers c left  join on c.Customer_id = o.customer_id where order_id is N' at line 1
+mysql> Select c.customer_id,c.full_name,from customers c left  join order o on c.Customer_id = o.customer_id where  o.order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from customers c left  join order o on c.Customer_id = o.customer_id where  o.or' at line 1
+mysql> Select c.customer_id,c.full_name, from customers c left  join order o on c.Customer_id = o.customer_id where  o.order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from customers c left  join order o on c.Customer_id = o.customer_id where  o.or' at line 1
+mysql> Select c.* from customers c left  join order o on c.Customer_id = o.customer_id where  o.order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order o on c.Customer_id = o.customer_id where  o.order_id is Null' at line 1
+mysql> Select c.* from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null;]
++-------------+----------------+---------+
+| customer_id | full_name      | city    |
++-------------+----------------+---------+
+|           3 | Carol Wanjiru  | Mombasa |
+|           5 | Esther Naliaka | Eldoret |
+|           6 | Faisal Ahmed   | Nairobi |
++-------------+----------------+---------+
+3 rows in set (0.00 sec)
+
+    -> Select c.customer_id,c.full_name, from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ']
+Select c.customer_id,c.full_name, from customers c left  join orders o on c.Cu' at line 1
+mysql> Select c.customer_id,c.full_name, from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from customers c left  join orders o on c.Customer_id = o.customer_id where  o.o' at line 1
+mysql> Select c.* from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null;]
++-------------+----------------+---------+
+| customer_id | full_name      | city    |
++-------------+----------------+---------+
+|           3 | Carol Wanjiru  | Mombasa |
+|           5 | Esther Naliaka | Eldoret |
+|           6 | Faisal Ahmed   | Nairobi |
++-------------+----------------+---------+
+3 rows in set (0.00 sec)
+
+    -> Select c.* from customers c right  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null;]
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ']
+Select c.* from customers c right  join orders o on c.Customer_id = o.customer' at line 1
+    -> Select c.* from customers c right  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ']
+Select c.* from customers c right  join orders o on c.Customer_id = o.customer' at line 1
+mysql> Select c.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customers_id is Null;
+ERROR 1054 (42S22): Unknown column 'c.customers_id' in 'where clause'
+mysql> Select c.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
++-------------+-----------+------+
+| customer_id | full_name | city |
++-------------+-----------+------+
+|        NULL | NULL      | NULL |
+|        NULL | NULL      | NULL |
++-------------+-----------+------+
+2 rows in set (0.00 sec)
+
+mysql> Select c.* , o.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
++-------------+-----------+------+----------+-------------+------------+--------------+
+| customer_id | full_name | city | order_id | customer_id | order_date | total_amount |
++-------------+-----------+------+----------+-------------+------------+--------------+
+|        NULL | NULL      | NULL |      105 |           7 | 2025-02-03 |      4200.00 |
+|        NULL | NULL      | NULL |      106 |        NULL | 2025-02-05 |      1500.00 |
++-------------+-----------+------+----------+-------------+------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> describe customers;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| customer_id | int          | NO   | PRI | NULL    |       |
+| full_name   | varchar(100) | YES  |     | NULL    |       |
+| city        | varchar(50)  | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> select * from customers;
++-------------+----------------+---------+
+| customer_id | full_name      | city    |
++-------------+----------------+---------+
+|           1 | Alice Mwangi   | Nairobi |
+|           2 | Brian Otieno   | Kisumu  |
+|           3 | Carol Wanjiru  | Mombasa |
+|           4 | David Kiptoo   | Nakuru  |
+|           5 | Esther Naliaka | Eldoret |
+|           6 | Faisal Ahmed   | Nairobi |
++-------------+----------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> Select c.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
++-------------+-----------+------+
+| customer_id | full_name | city |
++-------------+-----------+------+
+|        NULL | NULL      | NULL |
+|        NULL | NULL      | NULL |
++-------------+-----------+------+
+2 rows in set (0.00 sec)
+
+mysql> Select c.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null UNION  Select c.* , o.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql> Select c.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null UNION  Select c.* , o.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql>  Select c.* from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null UNION  Select c.* , o.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql>  Select c.customer_id,c.full_name from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null UNION  Select c.* , o.* from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql>  Select c.customer_id,c.full_name from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null UNION  Select c.customer_id,c.full_name, o.order_id,o.order_date,o.total_amount from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql>  Select c.customer_id,c.full_name from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null UNION  Select c.customer_id,c.full_name, o.order_id,o.order_date,o.total_amount from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql>  Select c.customer_id,c.full_name from customers c left  join orders o on c.Customer_id = o.customer_id where  o.order_id is Null UNION  Select c.customer_id,c.full_name, o.order_id,o.order_date,o.total_amount from customers c right  join orders o on c.Customer_id = o.customer_id where  c.customer_id is Null;
+ERROR 1222 (21000): The used SELECT statements have a different number of columns
+mysql>  Select c.customer_id,c.full_name, o.order_id,o.order_date,o.total_amount from customers c CROSS JOIN orders o;
++-------------+----------------+----------+------------+--------------+
+| customer_id | full_name      | order_id | order_date | total_amount |
++-------------+----------------+----------+------------+--------------+
+|           6 | Faisal Ahmed   |      101 | 2025-01-10 |      2500.00 |
+|           5 | Esther Naliaka |      101 | 2025-01-10 |      2500.00 |
+|           4 | David Kiptoo   |      101 | 2025-01-10 |      2500.00 |
+|           3 | Carol Wanjiru  |      101 | 2025-01-10 |      2500.00 |
+|           2 | Brian Otieno   |      101 | 2025-01-10 |      2500.00 |
+|           1 | Alice Mwangi   |      101 | 2025-01-10 |      2500.00 |
+|           6 | Faisal Ahmed   |      102 | 2025-01-12 |      1800.00 |
+|           5 | Esther Naliaka |      102 | 2025-01-12 |      1800.00 |
+|           4 | David Kiptoo   |      102 | 2025-01-12 |      1800.00 |
+|           3 | Carol Wanjiru  |      102 | 2025-01-12 |      1800.00 |
+|           2 | Brian Otieno   |      102 | 2025-01-12 |      1800.00 |
+|           1 | Alice Mwangi   |      102 | 2025-01-12 |      1800.00 |
+|           6 | Faisal Ahmed   |      103 | 2025-01-15 |      3200.00 |
+|           5 | Esther Naliaka |      103 | 2025-01-15 |      3200.00 |
+|           4 | David Kiptoo   |      103 | 2025-01-15 |      3200.00 |
+|           3 | Carol Wanjiru  |      103 | 2025-01-15 |      3200.00 |
+|           2 | Brian Otieno   |      103 | 2025-01-15 |      3200.00 |
+|           1 | Alice Mwangi   |      103 | 2025-01-15 |      3200.00 |
+|           6 | Faisal Ahmed   |      104 | 2025-02-01 |       600.00 |
+|           5 | Esther Naliaka |      104 | 2025-02-01 |       600.00 |
+|           4 | David Kiptoo   |      104 | 2025-02-01 |       600.00 |
+|           3 | Carol Wanjiru  |      104 | 2025-02-01 |       600.00 |
+|           2 | Brian Otieno   |      104 | 2025-02-01 |       600.00 |
+|           1 | Alice Mwangi   |      104 | 2025-02-01 |       600.00 |
+|           6 | Faisal Ahmed   |      105 | 2025-02-03 |      4200.00 |
+|           5 | Esther Naliaka |      105 | 2025-02-03 |      4200.00 |
+|           4 | David Kiptoo   |      105 | 2025-02-03 |      4200.00 |
+|           3 | Carol Wanjiru  |      105 | 2025-02-03 |      4200.00 |
+|           2 | Brian Otieno   |      105 | 2025-02-03 |      4200.00 |
+|           1 | Alice Mwangi   |      105 | 2025-02-03 |      4200.00 |
+|           6 | Faisal Ahmed   |      106 | 2025-02-05 |      1500.00 |
+|           5 | Esther Naliaka |      106 | 2025-02-05 |      1500.00 |
+|           4 | David Kiptoo   |      106 | 2025-02-05 |      1500.00 |
+|           3 | Carol Wanjiru  |      106 | 2025-02-05 |      1500.00 |
+|           2 | Brian Otieno   |      106 | 2025-02-05 |      1500.00 |
+|           1 | Alice Mwangi   |      106 | 2025-02-05 |      1500.00 |
++-------------+----------------+----------+------------+--------------+
+36 rows in set (0.00 sec)
+
+mysql>

@@ -1,0 +1,846 @@
+mysql> Show tables;
+ERROR 1046 (3D000): No database selected
+mysql> Show Databases;
++--------------------+
+| Database           |
++--------------------+
+| hospital_system    |
+| hospital_sytem     |
+| information_schema |
+| mysql              |
+| performance_schema |
+| pink_ds            |
+| sys                |
++--------------------+
+7 rows in set (0.01 sec)
+
+mysql> Use Hospital_system;
+Database changed
+mysql> Show tables;
++---------------------------+
+| Tables_in_hospital_system |
++---------------------------+
+| doctors                   |
+| nurses                    |
+| patients                  |
++---------------------------+
+3 rows in set (0.00 sec)
+
+mysql> describe doctors;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| Name           | varchar(20)   | YES  |     | NULL    |       |
+| ID             | int           | YES  |     | NULL    |       |
+| Email          | varchar(20)   | YES  |     | NULL    |       |
+| Department     | varchar(20)   | YES  |     | NULL    |       |
+| Specialization | varchar(20)   | YES  |     | NULL    |       |
+| Salary         | decimal(10,2) | YES  |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select * from doctors;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> Select Name from doctors;
++------+
+| Name |
++------+
+| Medi |
+| Ali  |
++------+
+2 rows in set (0.00 sec)
+
+mysql> Select email,ID,Name from doctors;
++----------------+------+------+
+| email          | ID   | Name |
++----------------+------+------+
+| Medi@gmail.com |  148 | Medi |
+| Ali@gmail.com  |  170 | Ali  |
++----------------+------+------+
+2 rows in set (0.00 sec)
+
+mysql> Select ID as DoctorsID From doctors;
++-----------+
+| DoctorsID |
++-----------+
+|       148 |
+|       170 |
++-----------+
+2 rows in set (0.00 sec)
+
+mysql> Select Name from Doctors where ID = 170;
++------+
+| Name |
++------+
+| Ali  |
++------+
+1 row in set (0.00 sec)
+
+mysql> Select From doctors where Department = "Radiology" AND Salary > 100000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'From doctors where Department = "Radiology" AND Salary > 100000' at line 1
+mysql> Select From doctors where Department="Radiology" AND Salary > 100000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'From doctors where Department="Radiology" AND Salary > 100000' at line 1
+mysql> Select * From doctors where Department="Radiology" AND Salary > 100000;
++------+------+----------------+------------+----------------+-----------+
+| Name | ID   | Email          | Department | Specialization | Salary    |
++------+------+----------------+------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology  | Radiologist    | 200000.00 |
++------+------+----------------+------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select * From doctors where Department="Radiology" OR Salary < 100000;
++------+------+----------------+------------+----------------+-----------+
+| Name | ID   | Email          | Department | Specialization | Salary    |
++------+------+----------------+------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology  | Radiologist    | 200000.00 |
++------+------+----------------+------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select * From doctors where Department="Radiology" AND Salary < 100000;
+Empty set (0.00 sec)
+
+mysql> Select * From doctors where Salary  != 100000;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> Select * From doctors where Salary  <> 100000;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> Select * From Patient Where age BETWEEN 30 AND 50;
+ERROR 1146 (42S02): Table 'hospital_system.patient' doesn't exist
+mysql> Select * From Patients Where age BETWEEN 30 AND 50;
+Empty set (0.00 sec)
+
+mysql> Describe patients;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| Name         | varchar(20) | YES  |     | NULL    |       |
+| ID           | int         | YES  |     | NULL    |       |
+| Email        | varchar(20) | YES  |     | NULL    |       |
+| Age          | int         | YES  |     | NULL    |       |
+| Gender       | varchar(10) | YES  |     | NULL    |       |
+| Phone_Number | varchar(20) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Select * from patients;
++------+------+----------------+------+--------+--------------+
+| Name | ID   | Email          | Age  | Gender | Phone_Number |
++------+------+----------------+------+--------+--------------+
+| Abdi |  120 | abdi@gmail.com |   25 | Male   | 0729970078   |
+| Sam  |  140 | Sam@gmail.com  |   27 | Male   | 0724414756   |
++------+------+----------------+------+--------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> Select * From Patients Where age BETWEEN 30 AND 50;
+Empty set (0.00 sec)
+
+mysql> Select * From Patients Where age >=30 AND <=50;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '<=50' at line 1
+mysql> Select * From Patients Where age >=30 AND Age <=50;
+Empty set (0.00 sec)
+
+mysql> Select * from doctors where code like "_a%";
+ERROR 1054 (42S22): Unknown column 'code' in 'where clause'
+mysql> Select * from doctors where "code" like "_a%";
+Empty set (0.00 sec)
+
+mysql> Select * from doctors where "Name" like "_a%";
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> Select * from doctors where Name like "_a%";
+Empty set (0.00 sec)
+
+mysql> Select * from doctors where Name like "%a%";
++------+------+---------------+-------------+----------------+-----------+
+| Name | ID   | Email         | Department  | Specialization | Salary    |
++------+------+---------------+-------------+----------------+-----------+
+| Ali  |  170 | Ali@gmail.com | Dermatology | Dermatologist  | 120000.00 |
++------+------+---------------+-------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select * from doctors where Name like "a%";
++------+------+---------------+-------------+----------------+-----------+
+| Name | ID   | Email         | Department  | Specialization | Salary    |
++------+------+---------------+-------------+----------------+-----------+
+| Ali  |  170 | Ali@gmail.com | Dermatology | Dermatologist  | 120000.00 |
++------+------+---------------+-------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select * from doctors where Name like "b%";
+Empty set (0.00 sec)
+
+mysql> Select * from doctors where Name like "b%";
+Empty set (0.00 sec)
+
+mysql> Select * from doctors where Name like "%i";
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> Insert into Doctors ("Name","ID","Email","Department","Specialization","Salary") Values ("medi","148","medi@gmail.com","Radiology","Radiologist"), ("Ali","170","ali@gmail.com","Dermatology","Dermatologist");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '"Name","ID","Email","Department","Specialization","Salary") Values ("medi","148"' at line 1
+mysql> Insert into Doctors (Name,ID,email,Department,Specialization,Salary) Values ("medi",148,"medi@gmail.com","Radiology","Radiologist"), ("Ali",170,"ali@gmail.com","Dermatology","Dermatologist");
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> Insert into Doctors (Name,ID,email,Department,Specialization) Values ("medi",148,"medi@gmail.com","Radiology","Radiologist"), ("Ali",170,"ali@gmail.com","Dermatology","Dermatologist");
+Query OK, 2 rows affected (0.02 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> Select * from doctors;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
+| medi |  148 | medi@gmail.com | Radiology   | Radiologist    |      NULL |
+| Ali  |  170 | ali@gmail.com  | Dermatology | Dermatologist  |      NULL |
++------+------+----------------+-------------+----------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> Select * from doctors where Salary IS Null;
++------+------+----------------+-------------+----------------+--------+
+| Name | ID   | Email          | Department  | Specialization | Salary |
++------+------+----------------+-------------+----------------+--------+
+| medi |  148 | medi@gmail.com | Radiology   | Radiologist    |   NULL |
+| Ali  |  170 | ali@gmail.com  | Dermatology | Dermatologist  |   NULL |
++------+------+----------------+-------------+----------------+--------+
+2 rows in set (0.00 sec)
+
+mysql> Select * from doctors where Salary IS Not Null;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> Select * from doctors where Salary >100000 AND ID != 170;
++------+------+----------------+------------+----------------+-----------+
+| Name | ID   | Email          | Department | Specialization | Salary    |
++------+------+----------------+------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology  | Radiologist    | 200000.00 |
++------+------+----------------+------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select * from doctors where Salary >100000 AND ID =170;
++------+------+---------------+-------------+----------------+-----------+
+| Name | ID   | Email         | Department  | Specialization | Salary    |
++------+------+---------------+-------------+----------------+-----------+
+| Ali  |  170 | Ali@gmail.com | Dermatology | Dermatologist  | 120000.00 |
++------+------+---------------+-------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select * From doctors order by Salary Asc;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| medi |  148 | medi@gmail.com | Radiology   | Radiologist    |      NULL |
+| Ali  |  170 | ali@gmail.com  | Dermatology | Dermatologist  |      NULL |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
++------+------+----------------+-------------+----------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> Select * From doctors order by Salary desc;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
+| medi |  148 | medi@gmail.com | Radiology   | Radiologist    |      NULL |
+| Ali  |  170 | ali@gmail.com  | Dermatology | Dermatologist  |      NULL |
++------+------+----------------+-------------+----------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> Select * From doctors order by Salary desc limit 1;
++------+------+----------------+------------+----------------+-----------+
+| Name | ID   | Email          | Department | Specialization | Salary    |
++------+------+----------------+------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology  | Radiologist    | 200000.00 |
++------+------+----------------+------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select * From doctors order by Salary desc limit 2;
++------+------+----------------+-------------+----------------+-----------+
+| Name | ID   | Email          | Department  | Specialization | Salary    |
++------+------+----------------+-------------+----------------+-----------+
+| Medi |  148 | Medi@gmail.com | Radiology   | Radiologist    | 200000.00 |
+| Ali  |  170 | Ali@gmail.com  | Dermatology | Dermatologist  | 120000.00 |
++------+------+----------------+-------------+----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> Select * From doctors order by Salary Asc limit 2;
++------+------+----------------+-------------+----------------+--------+
+| Name | ID   | Email          | Department  | Specialization | Salary |
++------+------+----------------+-------------+----------------+--------+
+| medi |  148 | medi@gmail.com | Radiology   | Radiologist    |   NULL |
+| Ali  |  170 | ali@gmail.com  | Dermatology | Dermatologist  |   NULL |
++------+------+----------------+-------------+----------------+--------+
+2 rows in set (0.00 sec)
+
+mysql> Select * From doctors order by Salary Asc limit 2 where is Not NULL;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where is Not NULL' at line 1
+mysql> Select * From doctors order by Salary Asc limit 2 where Salary is Not NULL;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where Salary is Not NULL' at line 1
+mysql> Select * From doctors where Salary is Not NULL Order by asc limit 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'asc limit 1' at line 1
+mysql> Select * From doctors where Salary is Not NULL Order by Salary asc limit 1;
++------+------+---------------+-------------+----------------+-----------+
+| Name | ID   | Email         | Department  | Specialization | Salary    |
++------+------+---------------+-------------+----------------+-----------+
+| Ali  |  170 | Ali@gmail.com | Dermatology | Dermatologist  | 120000.00 |
++------+------+---------------+-------------+----------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> Select AVG (salary) from doctors;
++---------------+
+| AVG (salary)  |
++---------------+
+| 160000.000000 |
++---------------+
+1 row in set (0.01 sec)
+
+mysql> Select AVG (salary) AS Average salary from doctors;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'salary from doctors' at line 1
+mysql> Select AVG (salary) AS "Average salary" from doctors;
++----------------+
+| Average salary |
++----------------+
+|  160000.000000 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> Select Sum (salary) AS "Sum salary" from doctors;
+ERROR 1630 (42000): FUNCTION hospital_system.Sum does not exist. Check the 'Function Name Parsing and Resolution' section in the Reference Manual
+mysql> Select SUM (salary) AS "Sum salary" from doctors;
+ERROR 1630 (42000): FUNCTION hospital_system.SUM does not exist. Check the 'Function Name Parsing and Resolution' section in the Reference Manual
+mysql> Select SUM(salary) AS "Sum salary" from doctors;
++------------+
+| Sum salary |
++------------+
+|  320000.00 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> Select MIN(salary) AS "Min salary" from doctors;
++------------+
+| Min salary |
++------------+
+|  120000.00 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> Select MAX(salary) AS "Max salary" from doctors;
++------------+
+| Max salary |
++------------+
+|  200000.00 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> Select COUNT * (salary) AS "Count salary" from doctors;
+ERROR 1054 (42S22): Unknown column 'COUNT' in 'field list'
+mysql> Select COUNT * AS "Count salary" from doctors;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AS "Count salary" from doctors' at line 1
+mysql> Select COUNT (*) AS "Count salary" from doctors;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*) AS "Count salary" from doctors' at line 1
+mysql> Select COUNT(*) AS "Count salary" from doctors;
++--------------+
+| Count salary |
++--------------+
+|            4 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> Select COUNT(*) AS "Count doctors" from doctors;
++---------------+
+| Count doctors |
++---------------+
+|             4 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> Select AVG (salary) AS "Average salary" group by department from doctors;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from doctors' at line 1
+mysql> Select AVG (salary) AS "Average salary" group by "department" from doctors;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from doctors' at line 1
+mysql> Select AVG (salary) AS "Average salary" from doctors group by department;
++----------------+
+| Average salary |
++----------------+
+|  200000.000000 |
+|  120000.000000 |
++----------------+
+2 rows in set (0.00 sec)
+
+mysql> Select department, AVG (salary) AS "Average salary" from doctors group by department;
++-------------+----------------+
+| department  | Average salary |
++-------------+----------------+
+| Radiology   |  200000.000000 |
+| Dermatology |  120000.000000 |
++-------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> Select department, AVG (salary) AS "Average salary" from doctors group by department Having AVG(Salary) > 100000;
++-------------+----------------+
+| department  | Average salary |
++-------------+----------------+
+| Radiology   |  200000.000000 |
+| Dermatology |  120000.000000 |
++-------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> Select department, AVG (salary) AS "Average salary" from doctors group by department Having AVG(Salary) > 150000;
++------------+----------------+
+| department | Average salary |
++------------+----------------+
+| Radiology  |  200000.000000 |
++------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> Select department, AVG (salary) AS "Average salary" from doctors group by department where AVG(Salary) > 150000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where AVG(Salary) > 150000' at line 1
+mysql> Select department, AVG (salary) AS "Average salary" from doctors group by department Having AVG(Salary) > 150000;
++------------+----------------+
+| department | Average salary |
++------------+----------------+
+| Radiology  |  200000.000000 |
++------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> Create Table employee (Employee_id, Name, Department,Salary,Hire_date,Gender,email,Bonus);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ', Name, Department,Salary,Hire_date,Gender,email,Bonus)' at line 1
+mysql> Create Table employee (Employee_id INT, Name VARCHAR(20), Department VARCHAR(20),Salary Decimal(10,2),Hire_date INT,Gender VARCHAR(20),email VARCHAR(20),Bonus INT);
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> Show tables;
++---------------------------+
+| Tables_in_hospital_system |
++---------------------------+
+| doctors                   |
+| employee                  |
+| nurses                    |
+| patients                  |
++---------------------------+
+4 rows in set (0.00 sec)
+
+mysql> rename table employee to employees;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> show tables;
++---------------------------+
+| Tables_in_hospital_system |
++---------------------------+
+| doctors                   |
+| employees                 |
+| nurses                    |
+| patients                  |
++---------------------------+
+4 rows in set (0.00 sec)
+
+mysql> describe employees;
++-------------+---------------+------+-----+---------+-------+
+| Field       | Type          | Null | Key | Default | Extra |
++-------------+---------------+------+-----+---------+-------+
+| Employee_id | int           | YES  |     | NULL    |       |
+| Name        | varchar(20)   | YES  |     | NULL    |       |
+| Department  | varchar(20)   | YES  |     | NULL    |       |
+| Salary      | decimal(10,2) | YES  |     | NULL    |       |
+| Hire_date   | int           | YES  |     | NULL    |       |
+| Gender      | varchar(20)   | YES  |     | NULL    |       |
+| email       | varchar(20)   | YES  |     | NULL    |       |
+| Bonus       | int           | YES  |     | NULL    |       |
++-------------+---------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> Insert into Employees (Employee_id,Name,Department,Salary,Hire_Date,Gender,Email,Bonus) Values (101,"Alice","Finance",90000,2021-05-10,"Female","Alice@gmail.com",5000)^C
+mysql>  Insert into Employees (Employee_id,Name,Department,Salary,Hire_Date,Gender,Email,Bonus) Values (101,"Alice","Finance",90000,2021-05-10,"Female","Alice@gmail.com",5000)
+    -> ;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> Alter table employees drop column Hire_date;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> describe employees;
++-------------+---------------+------+-----+---------+-------+
+| Field       | Type          | Null | Key | Default | Extra |
++-------------+---------------+------+-----+---------+-------+
+| Employee_id | int           | YES  |     | NULL    |       |
+| Name        | varchar(20)   | YES  |     | NULL    |       |
+| Department  | varchar(20)   | YES  |     | NULL    |       |
+| Salary      | decimal(10,2) | YES  |     | NULL    |       |
+| Gender      | varchar(20)   | YES  |     | NULL    |       |
+| email       | varchar(20)   | YES  |     | NULL    |       |
+| Bonus       | int           | YES  |     | NULL    |       |
++-------------+---------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql>  Create Table employees (Employee_id INT auto_increament primary key, Name VARCHAR(20) not null, Department VARCHAR(20) not null,Salary Decimal(10,2) not null,Hire_date INT not null,Gender VARCHAR(20) not null,email VARCHAR(20) not null,Bonus INT);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'auto_increament primary key, Name VARCHAR(20) not null, Department VARCHAR(20) n' at line 1
+mysql>  Create Table employees (Employee_id INT auto_increment primary key, Name VARCHAR(20) not null, Department VARCHAR(20) not null,Salary Decimal(10,2) not null,Hire_date DATE not null,Gender VARCHAR(20) not null,email VARCHAR(20) not null,Bonus INT);
+ERROR 1050 (42S01): Table 'employees' already exists
+mysql>  Create Table employees (Employee_id INT auto_increment primary key, Name VARCHAR(20) not null, Department VARCHAR(20) not null,Salary Decimal(10,2) not null,Hire_date DATE not null,Gender VARCHAR(20) not null,email VARCHAR(20) not null,Bonus INT);
+ERROR 1050 (42S01): Table 'employees' already exists
+mysql> drop table employees;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>  Create Table employees (Employee_id INT auto_increment primary key, Name VARCHAR(20) not null, Department VARCHAR(20) not null,Salary Decimal(10,2) not null,Hire_date DATE not null,Gender VARCHAR(20) not null,email VARCHAR(20) not null,Bonus INT);
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> describe employees;
++-------------+---------------+------+-----+---------+----------------+
+| Field       | Type          | Null | Key | Default | Extra          |
++-------------+---------------+------+-----+---------+----------------+
+| Employee_id | int           | NO   | PRI | NULL    | auto_increment |
+| Name        | varchar(20)   | NO   |     | NULL    |                |
+| Department  | varchar(20)   | NO   |     | NULL    |                |
+| Salary      | decimal(10,2) | NO   |     | NULL    |                |
+| Hire_date   | date          | NO   |     | NULL    |                |
+| Gender      | varchar(20)   | NO   |     | NULL    |                |
+| email       | varchar(20)   | NO   |     | NULL    |                |
+| Bonus       | int           | YES  |     | NULL    |                |
++-------------+---------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
+
+mysql>  Create Table employees (Employee_id INT auto_increment primary key, Name VARCHAR(20) not null, Department VARCHAR(20) not null,Salary Decimal(10,2) not null,Hire_date DATE not null,Gender VARCHAR(20) not null,email VARCHAR(20) not null,Bonus INT);
+ERROR 1050 (42S01): Table 'employees' already exists
+mysql> Insert into Employees (Name,department,salary,hire_date,gender,email,bonus) Values ("Alice","Finance",90000,"2021-05-10","Female","alice@gmail.com",5000),("Brian","HR",45000,"2020-02-14","male","brian@gmail.com",Null),("Cathy","Finance",70000,"2022-09-30","Female","cathy@gmail.com",3000),("David","IT",65000,"2021-12-11","male","david@gmail.com",Null),("Emma","IT",50000,"2023-01-05","Female","emma@gmail.com",2000),("Fred","Finance",30000,"2019-06-19","male","fred@gmail.com",Null);
+Query OK, 6 rows affected (0.02 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> Select * from employees;
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employees where emaail like "%gmail.com";
+ERROR 1054 (42S22): Unknown column 'emaail' in 'where clause'
+mysql> select * from employees where "emaail" like "%gmail.com";
+Empty set (0.00 sec)
+
+mysql> select * from employees where emaail like "%gmail.com";
+ERROR 1054 (42S22): Unknown column 'emaail' in 'where clause'
+mysql> select * from employees where email like "%gmail.com";
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Select * from employees where Name like "a%";
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+1 row in set (0.00 sec)
+
+mysql> Select * from employees where Name like "%a%";
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+5 rows in set (0.00 sec)
+
+mysql> Select * from employees where Bonus = Null;
+Empty set (0.00 sec)
+
+mysql> Select * from employees where Bonus = 0;
+Empty set (0.00 sec)
+
+mysql> Select * from employees where Bonus = "Null";
+Empty set, 1 warning (0.00 sec)
+
+mysql> Select * from employees where Bonus is Null;
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+3 rows in set (0.00 sec)
+
+mysql> Select * from employees where Bonus is Not Null;
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+3 rows in set (0.00 sec)
+
+mysql> Select * from Employees order by salary Asc;
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Select * from Employees order by salary desc;
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Select * from Employees order by salary;
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Select * from Employees order by department ASC AND then salary DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AND then salary DESC' at line 1
+mysql> Select * from Employees order by department ASC then salary DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'then salary DESC' at line 1
+mysql> Select * from Employees order by department ASC AND salary DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AND salary DESC' at line 1
+mysql> Select department, Salary * from Employees order by department ASC AND salary DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from Employees order by department ASC AND salary DESC' at line 1
+mysql> Select * from Employees order by department ASC,salary DESC;
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE department IN ('Finance', 'HR', 'IT');
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Select * from employees where department IN "Finance","HR","IT";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '"Finance","HR","IT"' at line 1
+mysql> Select * from employees where department IN ("Finance","HR","IT");
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+| Employee_id | Name  | Department | Salary   | Hire_date  | Gender | email           | Bonus |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+|           1 | Alice | Finance    | 90000.00 | 2021-05-10 | Female | alice@gmail.com |  5000 |
+|           2 | Brian | HR         | 45000.00 | 2020-02-14 | male   | brian@gmail.com |  NULL |
+|           3 | Cathy | Finance    | 70000.00 | 2022-09-30 | Female | cathy@gmail.com |  3000 |
+|           4 | David | IT         | 65000.00 | 2021-12-11 | male   | david@gmail.com |  NULL |
+|           5 | Emma  | IT         | 50000.00 | 2023-01-05 | Female | emma@gmail.com  |  2000 |
+|           6 | Fred  | Finance    | 30000.00 | 2019-06-19 | male   | fred@gmail.com  |  NULL |
++-------------+-------+------------+----------+------------+--------+-----------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> Select COUNT(*) AS "Count employees" from Employees;
++-----------------+
+| Count employees |
++-----------------+
+|               6 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> Select AVG(Salary) AS "Average salary" from Employees;
++----------------+
+| Average salary |
++----------------+
+|   58333.333333 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> Select MAX(Salary) AS "Max salary" from Employees;
++------------+
+| Max salary |
++------------+
+|   90000.00 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> Select MIN(Salary) AS "Min salary" from Employees;
++------------+
+| Min salary |
++------------+
+|   30000.00 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> Select SUM(Bonus) AS "Sum Bonus" from Employees;
++-----------+
+| Sum Bonus |
++-----------+
+|     10000 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> Select department, COUNT(*) AS (Count Employees) From employee Group By Department;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(Count Employees) From employee Group By Department' at line 1
+mysql> Select department, COUNT(*) AS "Count Employees" From employee Group By Department;
+ERROR 1146 (42S02): Table 'hospital_system.employee' doesn't exist
+mysql> Select department, COUNT(*) AS "Count Employees" From employees Group By Department;
++------------+-----------------+
+| department | Count Employees |
++------------+-----------------+
+| Finance    |               3 |
+| HR         |               1 |
+| IT         |               2 |
++------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> Select department, COUNT(*) AS "Count Employees" From employees Group By Department;
++------------+-----------------+
+| department | Count Employees |
++------------+-----------------+
+| Finance    |               3 |
+| HR         |               1 |
+| IT         |               2 |
++------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> Select department, COUNT(*) AS "Count Employees" From employees Group By Department;
++------------+-----------------+
+| department | Count Employees |
++------------+-----------------+
+| Finance    |               3 |
+| HR         |               1 |
+| IT         |               2 |
++------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> Select department, AVG(Salary) AS "Average Salary" From employees Group By Department;
++------------+----------------+
+| department | Average Salary |
++------------+----------------+
+| Finance    |   63333.333333 |
+| HR         |   45000.000000 |
+| IT         |   57500.000000 |
++------------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> Select department, AVG(Salary) AS "Average Salary" From employees Group By Department where AVG(Salary) > 60000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where AVG(Salary) > 60000' at line 1
+mysql> Select department, AVG(Salary) AS "Average Salary" From employees Group By Department Having AVG(Salary) > 60000;
++------------+----------------+
+| department | Average Salary |
++------------+----------------+
+| Finance    |   63333.333333 |
++------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> Select department, AVG(Salary) AS "Average Salary" From employees Group By Department Having AVG(Salary) > 60000;
++------------+----------------+
+| department | Average Salary |
++------------+----------------+
+| Finance    |   63333.333333 |
++------------+----------------+
+1 row in set (0.00 sec)
+
+mysql> Select department, COUNT(*) AS "Number_of_employees" From employees Group By Department Having COUNT(*) > 60000;
+Empty set (0.00 sec)
+
+mysql> Select department, COUNT(*) AS "Number_of_employees" From employees Group By Department Having COUNT(*) > 2;
++------------+---------------------+
+| department | Number_of_employees |
++------------+---------------------+
+| Finance    |                   3 |
++------------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> Select department, COUNT(*) AS "Number_of_employees" From employees Group By Department Having COUNT(*) > 2;
++------------+---------------------+
+| department | Number_of_employees |
++------------+---------------------+
+| Finance    |                   3 |
++------------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> Select * from employees where department = "Finance" AND Salary between 40000 AND 90000 AND Email like "%gmail.com" AND Bonus is Null order by Saalry Desc;
+ERROR 1054 (42S22): Unknown column 'Saalry' in 'order clause'
+mysql> Select * from employees where department = "Finance" AND Salary between 40000 AND 90000 AND Email like "%gmail.com" AND Bonus is Null order by Salary Desc;
+Empty set (0.00 sec)
+
+mysql> Select * from employees where department = "Finance" AND Salary between 40000 AND 90000 AND Email like "%gmail.com" AND Bonus is Null order by Salary Desc;
+Empty set (0.00 sec)
+
+mysql>
+
